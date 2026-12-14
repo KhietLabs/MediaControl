@@ -2,7 +2,11 @@
 
 Choose an audio or video player in your current tab. Adjust its speed or volume, or save your preferred settings for that site. The optional equalizer processes all audio in the tab. Playback settings and audio processing stay on your device.
 
-## Install on desktop Chrome or Edge
+## [Add to Chrome · 0.1.1](https://chromewebstore.google.com/detail/khietlabs-mediacontrol/ipfiachkcgabdaeipipdmmcomigpnljo)
+
+Choose **Add to Chrome** on the official KhietLabs listing and review the requested permissions. Export site preferences before switching installations. Keep exported settings private. Avoid enabling the store and manual copies together.
+
+## Manual installation · ZIP 0.1.1
 
 Download **MediaControl-0.1.1.zip** from the release assets and extract it into a folder you can keep. Open `chrome://extensions` or `edge://extensions`. If your browser permits manual installation, enable **Developer mode**, choose **Load unpacked** and select the folder containing `manifest.json`.
 
@@ -16,6 +20,10 @@ Before updating, export your settings. Keep the JSON backup private because it i
 
 ## Cài đặt và sử dụng
 
+[Cài từ Cửa hàng Chrome trực tuyến · 0.1.1](https://chromewebstore.google.com/detail/khietlabs-mediacontrol/ipfiachkcgabdaeipipdmmcomigpnljo). Chọn **Thêm vào Chrome** và xem các quyền được yêu cầu. Hãy xuất tùy chọn trang trước khi chuyển bản cài và giữ riêng tệp cấu hình. Tránh bật cả hai bản cùng lúc.
+
+### Cài thủ công · ZIP 0.1.1
+
 Tải **MediaControl-0.1.1.zip** trong mục **Assets** của bản phát hành và giải nén vào thư mục cố định. Mở `chrome://extensions` hoặc `edge://extensions`. Nếu trình duyệt cho phép cài thủ công, bật chế độ nhà phát triển, chọn tải tiện ích đã giải nén rồi chọn thư mục chứa `manifest.json`.
 
 Mở một trang có âm thanh hoặc video. Nhấn biểu tượng KhietLabs MediaControl trên thanh công cụ, chọn trình phát rồi chỉnh tốc độ hoặc âm lượng. Trong phần cài đặt, bạn có thể lưu cấu hình riêng cho trang. Quyền tự kích hoạt áp dụng cho mọi cổng trên máy chủ đã chọn.
@@ -26,6 +34,6 @@ Trước khi cập nhật, hãy xuất cấu hình và giữ riêng tệp JSON v
 
 [Hỗ trợ](https://khietlabs.github.io/mediacontrol/vi.html) · [Quyền riêng tư](https://khietlabs.github.io/mediacontrol/privacy-vi.html)
 
-**SHA-256** `c5fa38b0bca84487910c80714b4fce2c53edd727c011c4aaf19f1bbcc0ca1c66`
+**SHA-256 · MediaControl-0.1.1.zip** `c5fa38b0bca84487910c80714b4fce2c53edd727c011c4aaf19f1bbcc0ca1c66`
 
 Copyright © 2026 KhietLabs. All rights reserved. Free to install and use.
