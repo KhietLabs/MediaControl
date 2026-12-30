@@ -74,7 +74,10 @@ function install() {
       m.volume = action.value;
       if (action.value > 0) m.muted = false;
     } else if (action.op === "mute") m.muted = !m.muted;
-    else if (action.op === "play") {
+    else if (action.op === "pip" && m instanceof HTMLVideoElement) {
+      if (document.pictureInPictureElement === m) await document.exitPictureInPicture();
+      else await m.requestPictureInPicture();
+    } else if (action.op === "play") {
       if (m.paused) {
         let timer: number | undefined;
         try {

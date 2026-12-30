@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "KhietLabs MediaControl",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "__MSG_description__",
   "default_locale": "en",
   "minimum_chrome_version": "116",
@@ -12,10 +12,7 @@
     "offscreen",
     "tabCapture"
   ],
-  "optional_host_permissions": [
-    "http://*/*",
-    "https://*/*"
-  ],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
   "action": {
     "default_popup": "popup.html",
     "default_title": "KhietLabs MediaControl"

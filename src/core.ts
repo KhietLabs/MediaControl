@@ -159,7 +159,8 @@ export interface Player {
   recent: number;
 }
 export type Action =
-  { op: "speed" | "volume" | "seek"; value: number } | { op: "mute" | "play" };
+  | { op: "speed" | "volume" | "seek"; value: number }
+  | { op: "mute" | "play" | "pip" };
 export function preferred(a: Player, b: Player) {
   return (
     Number(b.playing) - Number(a.playing) ||

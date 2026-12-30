@@ -36,6 +36,7 @@ const tones: Record<string, AudioShape> = {
   flat,
   voice: { ...flat, bass: -3, mid: 4, treble: 1, compress: true },
   warm: { ...flat, bass: 4, treble: -2 },
+  night: { gain: 1.15, bass: -4, mid: 3, treble: -2, compress: true },
 };
 async function call(op: string, extra: Record<string, unknown> = {}) {
   const res = await chrome.runtime.sendMessage({
@@ -125,6 +126,7 @@ function paint() {
   $("play").textContent = t(m?.playing ? "pause" : "play");
   $("mute").textContent = t(m?.muted ? "unmute" : "mute");
   button("forward").disabled = button("back").disabled = !m?.seekable;
+  button("pip").disabled = !m?.video;
   document
     .querySelectorAll<HTMLButtonElement>("[data-speed]")
     .forEach((b) =>
@@ -287,6 +289,7 @@ for (const f of ["speed", "volume"] as const) {
 }
 $("play").onclick = () => run(() => act({ op: "play" }));
 $("mute").onclick = () => run(() => act({ op: "mute" }));
+$("pip").onclick = () => run(() => act({ op: "pip" }));
 for (const [id, value] of [
   ["back", -10],
   ["forward", 10],
