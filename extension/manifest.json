@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "KhietLabs MediaControl",
+  "version": "0.1.1",
+  "description": "__MSG_description__",
+  "default_locale": "en",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "offscreen",
+    "tabCapture"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "KhietLabs MediaControl"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}
