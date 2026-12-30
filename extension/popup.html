@@ -3,108 +3,111 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>MediaControl</title>
+    <title>KhietLabs MediaControl</title>
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
     <header>
-      <img src="icons/48.png" alt="" width="36" height="36" />
-      <div>
+      <img src="icons/48.png" alt="" width="34" height="34" />
+      <div class="head-copy">
+        <span class="kicker">KHIETLABS · STUDIO DECK v0.3</span>
         <h1>MediaControl</h1>
         <div id="site"></div>
       </div>
       <button id="refresh" data-t="refresh"></button>
     </header>
     <nav aria-label="MediaControl">
-      <button data-pane="playback" data-t="playback"></button
-      ><button data-pane="sound" data-t="sound"></button
-      ><button data-pane="preferences" data-t="preferences"></button>
+      <button data-pane="playback" data-t="playback"></button>
+      <button data-pane="sound" data-t="sound"></button>
+      <button data-pane="preferences" data-t="preferences"></button>
     </nav>
     <main>
       <section id="playback">
-        <label class="label" for="player" data-t="player"></label
-        ><select id="player"></select>
+        <label class="label" for="player" data-t="player"></label>
+        <select id="player"></select>
         <p id="empty"></p>
         <fieldset id="controls">
           <div class="card speed">
-            <label for="speed" data-t="speed"></label
-            ><output id="speedValue" for="speed"></output
-            ><input id="speed" type="range" min=".25" max="4" step=".05" />
+            <div class="card-head">
+              <label for="speed" data-t="speed"></label>
+              <output id="speedValue" for="speed"></output>
+            </div>
+            <input id="speed" type="range" min=".25" max="4" step=".05" />
             <div class="presets">
-              <button data-speed=".75">0.75×</button
-              ><button data-speed="1">1×</button
-              ><button data-speed="1.25">1.25×</button
-              ><button data-speed="1.5">1.5×</button
-              ><button data-speed="1.75">1.75×</button
-              ><button data-speed="2">2×</button>
+              <button data-speed=".75">0.75×</button>
+              <button data-speed="1">1×</button>
+              <button data-speed="1.25">1.25×</button>
+              <button data-speed="1.5">1.5×</button>
+              <button data-speed="1.75">1.75×</button>
+              <button data-speed="2">2×</button>
             </div>
           </div>
           <div class="card">
-            <label for="volume" data-t="volume"></label
-            ><output id="volumeValue" for="volume"></output
-            ><input
-              id="volume"
-              type="range"
-              min="0"
-              max="100"
-              step="1"
-            /><button id="mute"></button>
+            <div class="card-head">
+              <label for="volume" data-t="volume"></label>
+              <output id="volumeValue" for="volume"></output>
+            </div>
+            <input id="volume" type="range" min="0" max="100" step="1" />
+            <div class="vol-row">
+              <button id="mute"></button>
+            </div>
           </div>
           <div class="transport">
-            <button id="back" data-t="back"></button
-            ><button id="play" class="primary"></button
-            ><button id="forward" data-t="forward"></button
-            ><button id="pip" data-t="pip"></button>
+            <button id="back" data-t="back"></button>
+            <button id="play" class="primary"></button>
+            <button id="forward" data-t="forward"></button>
+            <button id="pip" data-t="pip"></button>
           </div>
         </fieldset>
       </section>
       <section id="sound" hidden>
-        <h2 data-t="mix"></h2>
-        <p data-t="mixHelp"></p>
-        <button id="toggleMix" class="primary"></button>
+        <div class="mix-banner">
+          <div>
+            <h2 data-t="mix"></h2>
+            <p data-t="mixHelp"></p>
+          </div>
+          <button id="toggleMix" class="primary"></button>
+        </div>
         <fieldset id="effects">
-          <label for="tone" data-t="tone"></label
-          ><select id="tone">
+          <div class="tone-chips">
+            <button type="button" data-tone="flat" data-t="flat"></button>
+            <button type="button" data-tone="voice" data-t="voice"></button>
+            <button type="button" data-tone="warm" data-t="warm"></button>
+            <button type="button" data-tone="night" data-t="night"></button>
+          </div>
+          <label for="tone" data-t="tone" hidden></label>
+          <select id="tone" hidden>
             <option value="flat" data-t="flat"></option>
             <option value="voice" data-t="voice"></option>
             <option value="warm" data-t="warm"></option>
             <option value="night" data-t="night"></option>
             <option value="custom" disabled data-t="custom"></option>
           </select>
-          <div id="bands"></div>
-          <label class="check"
-            ><input type="checkbox" id="compress" /><span
-              data-t="compress"
-            ></span
-          ></label>
+          <div id="bands" class="card bands-card"></div>
+          <label class="check">
+            <input type="checkbox" id="compress" />
+            <span data-t="compress"></span>
+          </label>
         </fieldset>
       </section>
       <section id="preferences" hidden>
-        <h2 data-t="profiles"></h2>
-        <p id="profileHint"></p>
-        <div class="pair">
-          <button id="saveSite" data-t="saveSite"></button
-          ><button id="clearSite" data-t="clearSite"></button
-          ><button id="saveDefault" data-t="saveDefault"></button
-          ><button id="clearDefault" data-t="clearDefault"></button>
+        <div class="card">
+          <h2 data-t="profiles"></h2>
+          <p id="profileHint"></p>
+          <div class="pair">
+            <button id="saveSite" class="primary" data-t="saveSite"></button>
+            <button id="clearSite" data-t="clearSite"></button>
+            <button id="saveDefault" data-t="saveDefault"></button>
+            <button id="clearDefault" data-t="clearDefault"></button>
+          </div>
         </div>
-        <label class="check"
-          ><input type="checkbox" id="access" /><span data-t="access"></span
-        ></label>
-        <label class="check"
-          ><input type="checkbox" id="exclude" /><span data-t="exclude"></span
-        ></label>
-        <label class="check"
-          ><input type="checkbox" id="shortcuts" /><span
-            data-t="shortcuts"
-          ></span
-        ></label>
-        <label class="check"
-          ><input type="checkbox" id="overlay" /><span data-t="overlay"></span
-        ></label>
+        <label class="check"><input type="checkbox" id="access" /><span data-t="access"></span></label>
+        <label class="check"><input type="checkbox" id="exclude" /><span data-t="exclude"></span></label>
+        <label class="check"><input type="checkbox" id="shortcuts" /><span data-t="shortcuts"></span></label>
+        <label class="check"><input type="checkbox" id="overlay" /><span data-t="overlay"></span></label>
         <p data-t="shortcutHelp"></p>
-        <label for="language" data-t="language"></label
-        ><select id="language">
+        <label for="language" data-t="language"></label>
+        <select id="language">
           <option value="auto" data-t="auto"></option>
           <option value="en">English</option>
           <option value="vi">Tiếng Việt</option>
@@ -113,15 +116,11 @@
           <summary data-t="backupHelp"></summary>
           <p data-t="backupText"></p>
           <div class="pair">
-            <button id="export" data-t="export"></button
-            ><button id="import" data-t="import"></button>
+            <button id="export" data-t="export"></button>
+            <button id="import" data-t="import"></button>
           </div>
-          <input
-            id="file"
-            type="file"
-            accept=".json,application/json"
-            hidden
-          /><button id="reset" data-t="reset"></button>
+          <input id="file" type="file" accept=".json,application/json" hidden />
+          <button id="reset" data-t="reset"></button>
         </details>
         <details>
           <summary data-t="help"></summary>

@@ -53,7 +53,7 @@ export function profile(v: unknown): v is Profile {
 export function shape(v: unknown): v is AudioShape {
   return (
     record(v) &&
-    between(v.gain, 0.25, 3) &&
+    between(v.gain, 0.25, 6) &&
     [v.bass, v.mid, v.treble].every((n) => between(n, -12, 12)) &&
     typeof v.compress === "boolean"
   );

@@ -75,7 +75,7 @@ for (const field of fx) {
   range.type = "range";
   range.id = field;
   range.min = field === "gain" ? "0.25" : "-12";
-  range.max = field === "gain" ? "3" : "12";
+  range.max = field === "gain" ? "6" : "12";
   range.step = field === "gain" ? ".05" : "1";
   out.id = field + "Value";
   out.htmlFor.add(field);
@@ -151,6 +151,11 @@ function paint() {
         fx.every((f) => tones[k][f] === tone[f]) &&
         tones[k].compress === tone.compress,
     ) ?? "custom";
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-tone]")
+    .forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.tone === select("tone").value)),
+    );
   select("language").value = settings.language;
   input("exclude").checked = blocked;
   input("exclude").disabled = !site;
@@ -319,6 +324,14 @@ select("tone").onchange = () => {
   const v = tones[select("tone").value];
   run(() => adjust(v), "audioError");
 };
+document
+  .querySelectorAll<HTMLButtonElement>("[data-tone]")
+  .forEach((b) => {
+    b.onclick = () => {
+      const v = tones[b.dataset.tone!];
+      if (v) run(() => adjust(v), "audioError");
+    };
+  });
 for (const k of ["shortcuts", "overlay", "exclude"])
   input(k).onchange = () => {
     const value = input(k).checked;
