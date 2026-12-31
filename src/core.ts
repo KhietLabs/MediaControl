@@ -155,12 +155,17 @@ export interface Player {
   muted: boolean;
   seekable: boolean;
   protected: boolean;
+  vinyl: boolean;
+  cinema: boolean;
+  loopA: number | null;
+  loopB: number | null;
+  currentTime: number;
   area: number;
   recent: number;
 }
 export type Action =
   | { op: "speed" | "volume" | "seek"; value: number }
-  | { op: "mute" | "play" | "pip" };
+  | { op: "mute" | "play" | "pip" | "vinyl" | "cinema" | "markA" | "markB" | "clearLoop" | "snapshot" };
 export function preferred(a: Player, b: Player) {
   return (
     Number(b.playing) - Number(a.playing) ||

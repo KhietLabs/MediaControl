@@ -127,6 +127,18 @@ function paint() {
   $("mute").textContent = t(m?.muted ? "unmute" : "mute");
   button("forward").disabled = button("back").disabled = !m?.seekable;
   button("pip").disabled = !m?.video;
+  button("vinyl").disabled = button("cinema").disabled = button("snapshot").disabled = !m?.video;
+  button("vinyl").setAttribute("aria-pressed", String(Boolean(m?.vinyl)));
+  button("cinema").setAttribute("aria-pressed", String(Boolean(m?.cinema)));
+  button("clearLoop").disabled = m?.loopA === null || m?.loopA === undefined;
+  const fmtSec = (v: number) => {
+    const s = Math.max(0, Math.floor(v));
+    return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  };
+  $("loopValue").textContent =
+    m && m.loopA !== null
+      ? `🔁 ${fmtSec(m.loopA)} → ${m.loopB !== null ? fmtSec(m.loopB) : "…"}`
+      : "";
   document
     .querySelectorAll<HTMLButtonElement>("[data-speed]")
     .forEach((b) =>
@@ -295,6 +307,16 @@ for (const f of ["speed", "volume"] as const) {
 $("play").onclick = () => run(() => act({ op: "play" }));
 $("mute").onclick = () => run(() => act({ op: "mute" }));
 $("pip").onclick = () => run(() => act({ op: "pip" }));
+$("vinyl").onclick = () => run(() => act({ op: "vinyl" }));
+$("cinema").onclick = () => run(() => act({ op: "cinema" }));
+$("markA").onclick = () => run(() => act({ op: "markA" }));
+$("markB").onclick = () => run(() => act({ op: "markB" }));
+$("clearLoop").onclick = () => run(() => act({ op: "clearLoop" }));
+$("snapshot").onclick = () =>
+  run(async () => {
+    await act({ op: "snapshot" });
+    notice("snapDone");
+  });
 for (const [id, value] of [
   ["back", -10],
   ["forward", 10],

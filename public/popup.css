@@ -216,10 +216,28 @@ input[type="range"] {
 }
 .primary,
 .presets button[aria-pressed="true"],
-.tone-chips button[aria-pressed="true"] {
+.tone-chips button[aria-pressed="true"],
+.studio-grid button[aria-pressed="true"] {
   color: #ffffff;
   background: var(--selected);
   border-color: var(--selected);
+}
+.studio-tools {
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+.studio-grid,
+.loop-row {
+  display: flex;
+  gap: 5px;
+  margin-top: 7px;
+}
+.studio-grid button,
+.loop-row button {
+  flex: 1;
+  font-size: 11.5px;
+  padding-inline: 4px;
+  white-space: nowrap;
 }
 .vol-row {
   display: flex;

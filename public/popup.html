@@ -10,7 +10,7 @@
     <header>
       <img src="icons/48.png" alt="" width="34" height="34" />
       <div class="head-copy">
-        <span class="kicker">KHIETLABS · STUDIO DECK v0.3</span>
+        <span class="kicker">KHIETLABS · VINYL &amp; STUDIO DECK v0.4</span>
         <h1>MediaControl</h1>
         <div id="site"></div>
       </div>
@@ -57,6 +57,22 @@
             <button id="play" class="primary"></button>
             <button id="forward" data-t="forward"></button>
             <button id="pip" data-t="pip"></button>
+          </div>
+          <div class="card studio-tools">
+            <div class="card-head">
+              <span class="label" data-t="loopTitle"></span>
+              <output id="loopValue"></output>
+            </div>
+            <div class="studio-grid">
+              <button type="button" id="vinyl" data-t="vinyl"></button>
+              <button type="button" id="cinema" data-t="cinema"></button>
+              <button type="button" id="snapshot" data-t="snapshot"></button>
+            </div>
+            <div class="loop-row">
+              <button type="button" id="markA" data-t="setA"></button>
+              <button type="button" id="markB" data-t="setB"></button>
+              <button type="button" id="clearLoop" data-t="clearLoop"></button>
+            </div>
           </div>
         </fieldset>
       </section>
