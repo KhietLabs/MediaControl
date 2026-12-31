@@ -126,8 +126,8 @@ function paint() {
   $("play").textContent = t(m?.playing ? "pause" : "play");
   $("mute").textContent = t(m?.muted ? "unmute" : "mute");
   button("forward").disabled = button("back").disabled = !m?.seekable;
-  button("pip").disabled = !m?.video;
-  button("vinyl").disabled = button("cinema").disabled = button("snapshot").disabled = !m?.video;
+  button("pip").disabled = button("cinema").disabled = button("snapshot").disabled = !m?.video;
+  button("vinyl").disabled = !m;
   button("vinyl").setAttribute("aria-pressed", String(Boolean(m?.vinyl)));
   button("cinema").setAttribute("aria-pressed", String(Boolean(m?.cinema)));
   button("clearLoop").disabled = m?.loopA === null || m?.loopA === undefined;
